@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lexibook Library – Phụ huynh</title>
+<meta name="claude:search" content="Bản phác họa giao diện Phụ huynh cho hệ thống đọc hiểu Lexibook Library. Phụ huynh theo dõi điểm Lexile, kết quả bài làm theo 6 tiêu chí đọc hiểu, nhiệm vụ, lịch đọc, thành tích và nhắn tin với giáo viên. Dashboard tông cam trắng có menu bên trái, dữ liệu mẫu.">
+<style>
+:root{--o:#f97316;--o2:#fff4ea;--bg:#f6f7fb;--line:#eceef3;--tx:#1f2937;--mu:#6b7280;--g:#16a34a;--r:#dc2626;--b:#2563eb}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--tx);font-size:14px}
+.app{display:flex;min-height:100vh}
+aside{width:232px;background:#fff;border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px 18px}.logo{width:38px;height:38px;border-radius:10px;background:var(--o);color:#fff;display:grid;place-items:center;font-weight:700}
+.brand b{display:block}.brand small{color:var(--o);font-weight:600}
+nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--tx);text-decoration:none;margin-bottom:2px}
+nav a.on{background:var(--o2);color:var(--o);font-weight:600}nav a:hover{background:#fafafa}
+.main{flex:1;min-width:0}
+header{height:60px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 24px}
+header input{flex:1;max-width:340px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fafbfc}
+.sp{flex:1}.kid{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:5px 10px;background:#fff}
+.av{width:30px;height:30px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+select{border:0;font:inherit;font-weight:600;background:transparent}
+.bell{position:relative;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center}.bell i{position:absolute;top:6px;right:7px;width:8px;height:8px;background:var(--r);border-radius:50%}
+.wrap{padding:24px;max-width:1240px}
+.crumb{color:var(--mu);font-size:12px}h1{margin:4px 0 4px;font-size:22px}.sub{color:var(--mu);margin:0 0 18px}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1.4fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 14px;font-size:15px;display:flex;justify-content:space-between;align-items:center}.card h3 a{font-size:12px;color:var(--o);text-decoration:none;font-weight:500}
+.stat .n{font-size:26px;font-weight:700}.stat .l{color:var(--mu)}.up{color:var(--g);font-size:12px}.down{color:var(--r);font-size:12px}
+.hero{background:linear-gradient(120deg,#fff7ed,#fff);display:flex;justify-content:space-between;align-items:center}
+.btn{display:inline-block;padding:9px 14px;border-radius:10px;background:var(--o);color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:13px}
+.btn.gh{background:#fff;color:var(--tx);border:1px solid var(--line)}
+.bar{height:8px;background:#f1f2f5;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:var(--o);border-radius:9px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}.row:last-child{border:0}
+.book{width:38px;height:50px;border-radius:6px;flex:none}.f1{flex:1;min-width:0}.mu{color:var(--mu);font-size:12px}
+.tag{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:600;white-space:nowrap}
+.t-ok{background:#dcfce7;color:var(--g)}.t-w{background:#fef3c7;color:#b45309}.t-r{background:#fee2e2;color:var(--r)}.t-b{background:#dbeafe;color:var(--b)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--mu);font-weight:500;font-size:12px}
+.skill{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;margin:9px 0}
+.alert{border-left:4px solid var(--o);background:var(--o2);padding:10px 12px;border-radius:8px;margin-bottom:10px}
+.page{display:none}.page.on{display:block}
+.chart{display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:10px}.chart div{flex:1;text-align:center;font-size:11px;color:var(--mu)}.chart b{display:block;background:linear-gradient(#fdba74,var(--o));border-radius:6px 6px 0 0;margin-bottom:6px}
+.badge{text-align:center;padding:14px;border:1px solid var(--line);border-radius:12px}.badge .ic{font-size:28px}
+.msg{padding:10px 12px;border-radius:12px;background:#f3f4f6;margin:8px 0;max-width:80%}.msg.me{background:var(--o2);margin-left:auto}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal div{border:1px solid var(--line);border-radius:8px;min-height:62px;padding:6px;font-size:11px}.cal .ev{background:var(--o2);color:var(--o);border-radius:4px;padding:2px 4px;margin-top:4px;display:block}
+.note{font-size:12px;color:var(--mu);background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:8px 10px;margin-top:10px}
+@media(max-width:900px){aside{display:none}.g4,.g3,.g2{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><div class="logo">LB</div><div><b>Lexibook Library</b><small>Phụ huynh</small></div></div>
+ <nav id="nav">
+  <a href="#home" class="on">🏠 Tổng quan</a>
+  <a href="#progress">📈 Tiến độ & Lexile</a>
+  <a href="#results">📝 Kết quả bài làm</a>
+  <a href="#tasks">📅 Nhiệm vụ & Lịch đọc</a>
+  <a href="#achieve">🏆 Thành tích</a>
+  <a href="#messages">💬 Trao đổi giáo viên</a>
+  <a href="#account">⚙️ Tài khoản & Con</a>
+ </nav>
+</aside>
+<div class="main">
+<header>
+ <input placeholder="Tìm sách, bài kiểm tra, nhiệm vụ...">
+ <div class="sp"></div>
+ <div class="bell">🔔<i></i></div>
+ <div class="kid"><div class="av">MA</div><div><select><option>Nguyễn Minh Anh – 6A3</option><option>Nguyễn Minh Khôi – 3B1</option></select><div class="mu">860 Lexile · THCS Lê Lợi</div></div></div>
+ <div class="kid"><div class="av" style="background:#64748b">PH</div><b>Nguyễn Văn Hùng</b></div>
+</header>
+<div class="wrap">
+
+<!-- TỔNG QUAN -->
+<section class="page on" id="p-home">
+ <div class="crumb">Trang chủ / Tổng quan</div>
+ <h1>Xin chào, anh Hùng 👋</h1><p class="sub">Theo dõi hành trình đọc sách của Minh Anh – Học kỳ II 2025/2026</p>
+ <div class="card hero" style="margin-bottom:16px">
+  <div><span class="tag t-w">Cần chú ý</span><h2 style="margin:8px 0 6px">Minh Anh còn 1 nhiệm vụ sắp hết hạn</h2><div class="mu">“Hoàn thành bộ câu hỏi chương 8 – Dế Mèn phiêu lưu ký” · Hạn 12/06 · đang 70%</div><div style="margin-top:12px;display:flex;gap:8px"><a class="btn" href="#tasks">Xem nhiệm vụ</a><a class="btn gh" href="#messages">Nhắn cô Lan</a></div></div>
+  <div style="text-align:center"><div class="av" style="width:72px;height:72px;font-size:22px;margin:auto">MA</div><b>860 Lexile</b><div class="up">+45L trong tháng</div></div>
+ </div>
+ <div class="grid g4" style="margin-bottom:16px">
+  <div class="card stat"><div class="n">860L</div><div class="l">Điểm Lexile hiện tại</div><div class="up">+45 so với tháng trước</div></div>
+  <div class="card stat"><div class="n">12</div><div class="l">Sách đã hoàn thành (≥80%)</div><div class="up">+3 trong tháng</div></div>
+  <div class="card stat"><div class="n">8/11</div><div class="l">Nhiệm vụ đã hoàn thành</div><div class="down">1 sắp quá hạn</div></div>
+  <div class="card stat"><div class="n">#5</div><div class="l">Xếp hạng Lexile trong lớp</div><div class="up">↑ 2 bậc</div></div>
+ </div>
+ <div class="grid g2">
+  <div class="card"><h3>Chỉ số đọc hiểu theo 6 tiêu chí <a href="#progress">Chi tiết</a></h3><div id="skills"></div></div>
+  <div class="card"><h3>Hoạt động gần đây</h3>
+   <div class="row"><span class="tag t-ok">Đạt</span><div class="f1">Hoàn thành <b>Cô bé quàng khăn đỏ</b> – 92%<div class="mu">09/06 · +650L</div></div></div>
+   <div class="row"><span class="tag t-r">Chưa đạt</span><div class="f1"><b>Hoàng tử bé</b> – 64% (&lt;80%), cần đọc lại & làm lại<div class="mu">07/06</div></div></div>
+   <div class="row"><span class="tag t-b">Mới</span><div class="f1">Cô Lan giao <b>Kính vạn hoa</b> vào kế hoạch đọc<div class="mu">06/06</div></div></div>
+   <div class="row"><span class="tag t-w">Huy hiệu</span><div class="f1">Mở khóa “Người làm bài chăm chỉ”<div class="mu">05/06</div></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- TIẾN ĐỘ -->
+<section class="page" id="p-progress">
+ <div class="crumb">Trang chủ / Tiến độ & Lexile</div><h1>Tiến độ đọc & điểm Lexile</h1><p class="sub">Lexile = trung bình điểm Lexile các sách con đạt ≥80% bộ câu hỏi.</p>
+ <div class="grid g2" style="margin-bottom:16px">
+  <div class="card"><h3>Lexile theo tháng</h3><div class="chart"><div><b style="height:60px"></b>T1<br>720</div><div><b style="height:80px"></b>T2<br>760</div><div><b style="height:95px"></b>T3<br>790</div><div><b style="height:110px"></b>T4<br>805</div><div><b style="height:125px"></b>T5<br>815</div><div><b style="height:150px"></b>T6<br>860</div></div></div>
+  <div class="card"><h3>So sánh (ẩn danh)</h3>
+   <table><tr><th></th><th>Lexile TB</th><th>Sách TB</th></tr><tr><td><b>Minh Anh</b></td><td><b>860</b></td><td><b>12</b></td></tr><tr><td>Lớp 6A3</td><td>812</td><td>9</td></tr><tr><td>Khối 6</td><td>798</td><td>8</td></tr><tr><td>Trường</td><td>805</td><td>8</td></tr></table>
+   <div class="note">Phụ huynh chỉ thấy số trung bình, không thấy kết quả học sinh khác.</div></div>
+ </div>
+ <div class="card"><h3>Sách đang đọc / đã đọc</h3>
+  <table><tr><th>Sách</th><th>Lexile</th><th>Tiến độ câu hỏi</th><th>Kết quả</th><th>Trạng thái</th></tr>
+  <tr><td><b>Cô bé quàng khăn đỏ</b><div class="mu">Charles Perrault</div></td><td>650L</td><td><div class="bar"><span style="width:100%"></span></div></td><td>92%</td><td><span class="tag t-ok">Đạt Lexile</span></td></tr>
+  <tr><td><b>Dế Mèn phiêu lưu ký</b><div class="mu">Tô Hoài</div></td><td>760L</td><td><div class="bar"><span style="width:68%"></span></div></td><td>–</td><td><span class="tag t-b">Đang làm</span></td></tr>
+  <tr><td><b>Hoàng tử bé</b><div class="mu">Antoine de Saint-Exupéry</div></td><td>710L</td><td><div class="bar"><span style="width:100%"></span></div></td><td>64%</td><td><span class="tag t-r">Cần làm lại</span></td></tr>
+  <tr><td><b>Đất rừng phương Nam</b><div class="mu">Đoàn Giỏi</div></td><td>900L</td><td><div class="bar"><span style="width:42%"></span></div></td><td>–</td><td><span class="tag t-b">Đang làm</span></td></tr></table></div>
+</section>
+
+<!-- KẾT QUẢ -->
+<section class="page" id="p-results">
+ <div class="crumb">Trang chủ / Kết quả bài làm</div><h1>Kết quả bài kiểm tra</h1><p class="sub">Bài tập về nhà · Khảo sát · Phát triển văn hóa đọc · Cuộc thi</p>
+ <div class="grid g2">
+ <div class="card"><h3>Danh sách bài đã làm <span><select class="btn gh"><option>Tất cả hoạt động</option><option>Bài tập về nhà</option><option>Cuộc thi</option></select></span></h3>
+  <table><tr><th>Bài</th><th>Loại</th><th>Ngày</th><th>Điểm</th><th></th></tr>
+  <tr><td>Cô bé quàng khăn đỏ – Bộ 1</td><td>BTVN</td><td>09/06</td><td><b>92%</b></td><td><span class="tag t-ok">Đạt</span></td></tr>
+  <tr><td>Hoàng tử bé – Suy luận</td><td>Kiểm tra</td><td>07/06</td><td><b>64%</b></td><td><span class="tag t-r">Chưa đạt</span></td></tr>
+  <tr><td>Cuộc thi “Đọc cùng mùa hè”</td><td>Cuộc thi</td><td>02/06</td><td><b>85%</b></td><td><span class="tag t-ok">Top 10</span></td></tr>
+  <tr><td>Khảo sát thói quen đọc</td><td>Khảo sát</td><td>28/05</td><td>–</td><td><span class="tag t-b">Đã nộp</span></td></tr></table></div>
+ <div class="card"><h3>Chi tiết: Hoàng tử bé – 64%</h3>
+  <div class="skill"><span>Từ vựng</span><div class="bar"><span style="width:80%"></span></div><b>80%</b></div>
+  <div class="skill"><span>Suy luận</span><div class="bar"><span style="width:40%;background:var(--r)"></span></div><b>40%</b></div>
+  <div class="skill"><span>Dự đoán</span><div class="bar"><span style="width:60%"></span></div><b>60%</b></div>
+  <div class="skill"><span>Giải thích</span><div class="bar"><span style="width:67%"></span></div><b>67%</b></div>
+  <div class="skill"><span>Truy xuất thông tin</span><div class="bar"><span style="width:75%"></span></div><b>75%</b></div>
+  <div class="skill"><span>Trình tự / Tóm tắt</span><div class="bar"><span style="width:60%"></span></div><b>60%</b></div>
+  <div class="alert" style="margin-top:12px">💡 Gợi ý cho phụ huynh: cùng con đọc lại chương 3–5, hỏi “Vì sao nhân vật làm vậy?” để luyện <b>suy luận</b>.</div>
+  <a class="btn gh" href="#messages">Hỏi giáo viên về bài này</a></div>
+ </div>
+</section>
+
+<!-- NHIỆM VỤ -->
+<section class="page" id="p-tasks">
+ <div class="crumb">Trang chủ / Nhiệm vụ & Lịch đọc</div><h1>Nhiệm vụ, kế hoạch đọc & thời khóa biểu</h1><p class="sub">Xem những gì giáo viên giao cho con (chỉ xem, không làm thay).</p>
+ <div class="grid g2">
+ <div class="card"><h3>Nhiệm vụ trong tuần</h3>
+  <div class="row"><div class="book" style="background:#fdba74"></div><div class="f1"><b>Hoàn thành bộ câu hỏi chương 8</b><div class="mu">Dế Mèn phiêu lưu ký · Cô Lan · Hạn 12/06</div><div class="bar" style="margin-top:6px"><span style="width:70%"></span></div></div><span class="tag t-r">Sắp hết hạn</span></div>
+  <div class="row"><div class="book" style="background:#86efac"></div><div class="f1"><b>Tóm tắt hành trình của An</b><div class="mu">Đất rừng phương Nam · Thầy Bình · Hạn 16/06</div><div class="bar" style="margin-top:6px"><span style="width:45%"></span></div></div><span class="tag t-b">Đang làm</span></div>
+  <div class="row"><div class="book" style="background:#93c5fd"></div><div class="f1"><b>Bộ câu hỏi suy luận</b><div class="mu">Hoàng tử bé · Cô Hạnh · Hạn 18/06</div><div class="bar" style="margin-top:6px"><span style="width:80%"></span></div></div><span class="tag t-b">Đang làm</span></div>
+  <div class="row"><div class="book" style="background:#c4b5fd"></div><div class="f1"><b>Đọc Kính vạn hoa (780L)</b><div class="mu">Kế hoạch đọc của trường · Tháng 6</div></div><span class="tag t-w">Chưa bắt đầu</span></div>
+  <button class="btn" style="margin-top:10px">🔔 Gửi lời nhắc cho con</button></div>
+ <div class="card"><h3>Thời khóa biểu đọc – Tháng 6</h3>
+  <div class="cal" id="cal"></div></div>
+ </div>
+</section>
+
+<!-- THÀNH TÍCH -->
+<section class="page" id="p-achieve">
+ <div class="crumb">Trang chủ / Thành tích</div><h1>Thành tích của Minh Anh</h1><p class="sub">Huy hiệu và thứ hạng trong Lớp / Khối / Trường</p>
+ <div class="grid g3" style="margin-bottom:16px">
+  <div class="card stat"><div class="l">Xếp hạng Lexile</div><div class="n">#5 lớp</div><div class="mu">#38 khối · #112 trường</div></div>
+  <div class="card stat"><div class="l">Xếp hạng số sách</div><div class="n">#3 lớp</div><div class="mu">#21 khối · #74 trường</div></div>
+  <div class="card stat"><div class="l">Huy hiệu</div><div class="n">5</div><div class="mu">2 huy hiệu mới tháng này</div></div>
+ </div>
+ <div class="card"><h3>Huy hiệu</h3><div class="grid g4">
+  <div class="badge"><div class="ic">📚</div><b>Người làm bài chăm chỉ</b><div class="mu">09/06</div></div>
+  <div class="badge"><div class="ic">🧭</div><b>Nhà thám hiểm sách</b><div class="mu">07/06</div></div>
+  <div class="badge"><div class="ic">⭐</div><b>Vượt mốc 800L</b><div class="mu">20/05</div></div>
+  <div class="badge" style="opacity:.45"><div class="ic">🏅</div><b>20 cuốn sách</b><div class="mu">Còn 8 cuốn</div></div>
+ </div></div>
+</section>
+
+<!-- TRAO ĐỔI -->
+<section class="page" id="p-messages">
+ <div class="crumb">Trang chủ / Trao đổi giáo viên</div><h1>Thông báo & trao đổi</h1><p class="sub">Nhận thông báo từ trường và nhắn tin với giáo viên phụ trách.</p>
+ <div class="grid g2">
+ <div class="card"><h3>Cô Lan – GV Ngữ văn 6A3</h3>
+  <div class="msg">Chào anh, Minh Anh làm phần suy luận của “Hoàng tử bé” còn yếu, em đã mở lại bài cho con làm lại đến 20/06.</div>
+  <div class="msg me">Cảm ơn cô, tối nay tôi sẽ đọc lại cùng cháu.</div>
+  <div style="display:flex;gap:8px;margin-top:12px"><input style="flex:1;border:1px solid var(--line);border-radius:10px;padding:9px" placeholder="Nhập tin nhắn..."><button class="btn">Gửi</button></div></div>
+ <div class="card"><h3>Thông báo</h3>
+  <div class="alert"><b>Sắp hết hạn:</b> Bộ câu hỏi chương 8 – hạn 12/06</div>
+  <div class="row"><span class="tag t-b">Trường</span><div class="f1">Cuộc thi “Đại sứ văn hóa đọc 2026” mở đăng ký<div class="mu">10/06</div></div></div>
+  <div class="row"><span class="tag t-r">Kết quả</span><div class="f1">Hoàng tử bé chưa đạt 80% – cần làm lại<div class="mu">07/06</div></div></div>
+  <div class="row"><span class="tag t-ok">Báo cáo</span><div class="f1">Báo cáo tháng 5 đã sẵn sàng <a href="#">Tải PDF</a><div class="mu">01/06</div></div></div></div>
+ </div>
+</section>
+
+<!-- CÀI ĐẶT -->
+<section class="page" id="p-account">
+ <div class="crumb">Trang chủ / Tài khoản & Con</div><h1>Tài khoản & liên kết con</h1><p class="sub">Một tài khoản phụ huynh có thể theo dõi nhiều con.</p>
+ <div class="grid g2">
+ <div class="card"><h3>Con đã liên kết <button class="btn">+ Liên kết con</button></h3>
+  <div class="row"><div class="av">MA</div><div class="f1"><b>Nguyễn Minh Anh</b><div class="mu">Lớp 6A3 · THCS Lê Lợi · Mã HS: HS2026-0613</div></div><span class="tag t-ok">Đã xác thực</span></div>
+  <div class="row"><div class="av" style="background:#0ea5e9">MK</div><div class="f1"><b>Nguyễn Minh Khôi</b><div class="mu">Lớp 3B1 · TH Kim Đồng</div></div><span class="tag t-w">Chờ trường duyệt</span></div>
+  <div class="note">Liên kết bằng mã học sinh + mã xác nhận do trường/giáo viên cấp.</div></div>
+ <div class="card"><h3>Nhận thông báo</h3>
+  <label class="row"><input type="checkbox" checked><span class="f1">Nhiệm vụ mới được giao</span></label>
+  <label class="row"><input type="checkbox" checked><span class="f1">Nhắc nhiệm vụ sắp hết hạn</span></label>
+  <label class="row"><input type="checkbox" checked><span class="f1">Kết quả chưa đạt 80%</span></label>
+  <label class="row"><input type="checkbox"><span class="f1">Báo cáo tổng hợp hằng tuần qua email/Zalo</span></label></div>
+ </div>
+</section>
+
+</div></div></div>
+<script>
+const sk=[["Từ vựng",82],["Suy luận",58],["Dự đoán",71],["Giải thích",69],["Truy xuất thông tin",88],["Trình tự / Tóm tắt",74]];
+document.getElementById('skills').innerHTML=sk.map(([n,v])=>`<div class="skill"><span>${n}</span><div class="bar"><span style="width:${v}%;${v<65?'background:var(--r)':''}"></span></div><b>${v}%</b></div>`).join('')+'<div class="note">Điểm yếu nhất: <b>Suy luận</b> – xem gợi ý đồng hành ở mục Kết quả bài làm.</div>';
+const ev={3:"Dế Mèn ch.7",8:"Bắt đầu NV ch.8",12:"Hạn NV ch.8",16:"Hạn tóm tắt",18:"Hạn Hoàng tử bé",22:"Kính vạn hoa",26:"Cuộc thi"};
+let c="";["T2","T3","T4","T5","T6","T7","CN"].forEach(d=>c+=`<b style="text-align:center;font-size:11px">${d}</b>`);
+for(let i=1;i<=30;i++)c+=`<div>${i}${ev[i]?`<span class="ev">${ev[i]}</span>`:""}</div>`;document.getElementById('cal').innerHTML=c;
+function go(){const h=(location.hash||'#home').slice(1);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));scrollTo(0,0)}
+addEventListener('hashchange',go);go();
+</script>
+</body>
+</html>
